@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <title>خطة قراءة سورة البقرة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #e6f0ff, #ffffff);
+            margin: 0;
+            padding: 0;
+            color: #003366;
+        }
+
+        header {
+            background-color: #007BFF;
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        a.pdf-link {
+            display: block;
+            text-align: center;
+            background-color: #0056b3;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 20px auto;
+            width: fit-content;
+            font-size: 20px;
+        }
+
+        a.pdf-link:hover {
+            background-color: #003d80;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        .status {
+            cursor: pointer;
+            font-size: 24px;
+            transition: color 0.3s ease;
+        }
+
+        .checked {
+            color: green;
+            font-weight: bold;
+        }
+
+        .reminder {
+            font-style: italic;
+            color: #555;
+        }
+
+        .image-box {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .footer-message {
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+            margin: 40px 0 10px;
+            background-color: #d9ecff;
+            padding: 15px;
+            border-radius: 10px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 30%;
+            right: 50%;
+            transform: translate(50%, -50%);
+            background-color: #ffffff;
+            border: 2px solid #007BFF;
+            padding: 20px 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            z-index: 1000;
+            text-align: center;
+            font-size: 18px;
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>خطة قراءة سورة البقرة في 5 ساعات</h1>
+    </header>
+
+    <div class="container">
+
+        <a class="pdf-link" href="https://upload.wikimedia.org/wikipedia/commons/1/1f/Sura2.pdf" target="_blank">
+            📘 اضغط هنا لفتح سورة البقرة (PDF)
+        </a>
+
+       
+
+        <table>
+            <thead>
+                <tr>
+                    <th>الساعة</th>
+                    <th>الصفحات</th>
+                    <th>تم الإنجاز؟</th>
+                    <th>تذكير</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>الساعة 1</td>
+                    <td>1 - 9</td>
+                    <td class="status" onclick="toggleStatus(this)">⬜</td>
+                    <td class="reminder">ابدأ بالبسملة واستشعر نية التدبر 🌿</td>
+                </tr>
+                <tr>
+                    <td>الساعة 2</td>
+                    <td>10 - 18</td>
+                    <td class="status" onclick="toggleStatus(this)">⬜</td>
+                    <td class="reminder">ركّز على المعاني وكرر الآيات المهمة ✨</td>
+                </tr>
+                <tr>
+                    <td>الساعة 3</td>
+                    <td>19 - 27</td>
+                    <td class="status" onclick="toggleStatus(this)">⬜</td>
+                    <td class="reminder">تابع بنفس النية وحافظ على الخشوع 🧘‍♀️</td>
+                </tr>
+                <tr>
+                    <td>الساعة 4</td>
+                    <td>28 - 35</td>
+                    <td class="status" onclick="toggleStatus(this)">⬜</td>
+                    <td class="reminder">اجعل قراءتك تقربك من الله لا مجرد أداء 🙏</td>
+                </tr>
+                <tr>
+                    <td>الساعة 5</td>
+                    <td>36 - 42</td>
+                    <td class="status" onclick="toggleStatus(this)">⬜</td>
+                    <td class="reminder">اختم بدعاء أن ينير الله قلبك بهذه السورة 🌙</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer-message">
+            🌟 شارك هذا الجدول مع من تحب لتكسب الأجر 🌟
+        </div>
+
+        <div class="popup" id="popupMessage">
+            ✅ أحسنت! أكمل لتنال الأجر 💚
+        </div>
+
+    </div>
+
+    <script>
+        function toggleStatus(cell) {
+            if (cell.innerText === '⬜') {
+                cell.innerText = '✅';
+                cell.classList.add('checked');
+                showPopup();
+            } else {
+                cell.innerText = '⬜';
+                cell.classList.remove('checked');
+            }
+        }
+
+        function showPopup() {
+            const popup = document.getElementById("popupMessage");
+            popup.style.display = "block";
+            setTimeout(() => {
+                popup.style.display = "none";
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
+
